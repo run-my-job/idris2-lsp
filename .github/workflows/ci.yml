@@ -1,20 +1,11 @@
 name: Ubuntu
-on:
-  push:
-    branches:
-      - '**'
-    tags:
-      - '**'
-  pull_request:
-    branches:
-      - main
-
+on: push
 env:
   SCHEME: scheme
 
 jobs:
   build-idris2-with-api:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     env:
       IDRIS2_CG: chez
       IDRIS2_TESTS_CG: chez
@@ -55,7 +46,7 @@ jobs:
           retention-days: 1
           include-hidden-files: true
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: build-idris2-with-api
     env:
       IDRIS2_CG: chez
